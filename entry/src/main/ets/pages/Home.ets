@@ -157,6 +157,12 @@ export default struct Home {
               preferType: this.preferType,
               title: {
                 title: this.title
+              },
+              onDisappear: () => {
+                this.target = false
+                this.entityId = ''
+                this.fields = {}
+                this.path = ''
               }
             })
           if (this.selectedIndex === 0) {
