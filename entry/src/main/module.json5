@@ -42,11 +42,6 @@
             ],
             "uris": [
               {
-                "scheme": "file",
-                "type": "general.plain-text",
-                "linkFeature": "FileOpen"
-              },
-              {
                 "scheme": "storage",
                 "linkFeature": "AppStorageMgmt"
               },

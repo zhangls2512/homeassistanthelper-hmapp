@@ -151,7 +151,7 @@ export default struct Home {
             enableStateAnimation: true
           })
             .margin({
-              bottom: $r('sys.float.ohos_id_elements_margin_vertical_m')
+              bottom: $r('sys.float.ohos_id_elements_margin_vertical_l')
             })
             .bindSheet(this.isShowServicecallSheet!!, this.ServicecallSheetBuilder(), {
               preferType: this.preferType,
@@ -170,28 +170,22 @@ export default struct Home {
               refreshing: $$this.loading
             }) {
               List() {
-                if (this.states.length === 0 && !this.loading) {
+                if (this.domains.length === 0 && !this.loading) {
                   ListItem() {
                     Text('无数据')
                   }
-                  .margin({
-                    top: $r('sys.float.ohos_id_elements_margin_vertical_m')
-                  })
                   .width('100%')
                 }
                 ForEach(this.domains, (domainItem: string, domainIndex) => {
-                  if (this.states.filter(item => item.domain === domainItem &&
-                    !this.hideEntitys.some(hideEntityItem => item.entity_id === hideEntityItem.entityId)).length > 0) {
-                    ListItem() {
-                      Text(this.getValue('domain', domainItem))
-                        .fontSize($r('sys.float.ohos_id_text_size_dialog_tittle'))
-                        .fontWeight(FontWeight.Bold)
-                    }
-                    .margin({
-                      top: domainIndex !== 0 ? $r('sys.float.ohos_id_elements_margin_vertical_l') :
-                        $r('sys.float.ohos_id_elements_margin_vertical_m')
-                    })
+                  ListItem() {
+                    Text(this.getValue('domain', domainItem))
+                      .fontSize($r('sys.float.ohos_id_text_size_dialog_tittle'))
+                      .fontWeight(FontWeight.Bold)
                   }
+                  .margin({
+                    top: domainIndex === 0 ? 0 : $r('sys.float.ohos_id_elements_margin_vertical_l')
+                  })
+
                   ForEach(this.states.filter(item => item.domain === domainItem &&
                     !this.hideEntitys.some(hideEntityItem => item.entity_id === hideEntityItem.entityId)),
                     (item: StateItem) => {
@@ -482,12 +476,9 @@ export default struct Home {
                   ListItem() {
                     Text('无数据')
                   }
-                  .margin({
-                    top: $r('sys.float.ohos_id_elements_margin_vertical_m')
-                  })
                   .width('100%')
                 }
-                ForEach(this.services, (item: ServiceItem) => {
+                ForEach(this.services, (item: ServiceItem, index) => {
                   ListItem() {
                     Column() {
                       Row() {
@@ -582,7 +573,7 @@ export default struct Home {
                     .padding($r('sys.float.ohos_id_corner_radius_mark'))
                   }
                   .margin({
-                    top: $r('sys.float.ohos_id_elements_margin_vertical_m')
+                    top: index === 0 ? 0 : $r('sys.float.ohos_id_elements_margin_vertical_m')
                   })
                 })
                 ListItem()
