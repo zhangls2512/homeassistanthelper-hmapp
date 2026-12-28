@@ -45,6 +45,10 @@ struct Webview {
       })
         .darkMode(this.darkMode)
         .enableDataDetector(true)
+        .enableDefaultContextMenu(true)
+        .enableFollowSystemFontWeight(true)
+        .enableFullscreenVideoOverlay(true)
+        .enableMediaNetworkProxy(true)
         .enableNativeEmbedMode(true)
         .geolocationAccess(false)
         .margin({

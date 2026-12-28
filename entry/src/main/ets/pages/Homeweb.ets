@@ -33,6 +33,10 @@ export default struct Homeweb {
             .darkMode(this.darkMode)
             .domStorageAccess(true)
             .enableDataDetector(true)
+            .enableDefaultContextMenu(true)
+            .enableFollowSystemFontWeight(true)
+            .enableFullscreenVideoOverlay(true)
+            .enableMediaNetworkProxy(true)
             .enableNativeEmbedMode(true)
             .geolocationAccess(false)
             .margin({
@@ -59,6 +63,17 @@ export default struct Homeweb {
             })
             .onRefreshAccessedHistory(() => {
               setTempPreference(this.context, 'back', 'homeweb', this.controller.accessBackward())
+            })
+            .onSslErrorEvent(event => {
+              const closeRemoteValidationWhenLinkHa =
+                getFlushPreference(this.context, 'debugSetting', 'closeRemoteValidationWhenLinkHa',
+                  'system') as 'system' | 'skip'
+              if (closeRemoteValidationWhenLinkHa === 'system') {
+                event.handler.handleCancel()
+              }
+              if (closeRemoteValidationWhenLinkHa === 'skip') {
+                event.handler.handleConfirm()
+              }
             })
         }
       }
